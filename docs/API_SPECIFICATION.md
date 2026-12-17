@@ -1,84 +1,88 @@
 # PayCheck API 명세서
 
-## API 목록 (통합 표)
+표의 **예시**를 누르면 해당 API의 요청과 응답으로 이동합니다. FE와 BE 상태는 팀이 이 명세를 작성할 때 기록한 내용입니다.
 
-| 인덱스 | 기능 | Method | API Path | 설명 | FE 개발 현황 | BE 개발 현황 | 수정일 | JSON Example |
+## API 목록
+
+| 번호 | 기능 | 메서드 | 경로 | 설명 | FE 상태 | BE 상태 | 수정일 | 요청·응답 |
 |--------|------|--------|----------|------|--------------|--------------|--------|--------------|
-| **1. 인증 API** ||||||||
-| 1.1 | 카카오 로그인 | POST | `/api/auth/kakao/login` | 카카오 소셜 로그인 (신규 사용자 자동 등록) | 대기 | 대기 | - | [링크](#11-카카오-로그인) |
-| 1.2 | 로그아웃 | POST | `/api/auth/logout` | 로그아웃 및 토큰 무효화 | 대기 | 대기 | - | [링크](#12-로그아웃) |
-| 1.3 | 토큰 갱신 | POST | `/api/auth/refresh` | Access Token 갱신 | 대기 | 대기 | - | [링크](#13-토큰-갱신) |
-| **2. 사용자 API** ||||||||
-| 2.1 | 내 정보 조회 | GET | `/api/users/me` | 로그인한 사용자 정보 | 대기 | 대기 | - | [링크](#21-내-정보-조회) |
-| 2.2 | 내 정보 수정 | PUT | `/api/users/me` | 사용자 정보 수정 | 대기 | 대기 | - | [링크](#22-내-정보-수정) |
-| 2.3 | 계좌 정보 수정 | PUT | `/api/users/me/account` | 근로자 계좌 정보 수정 | 대기 | 대기 | - | [링크](#23-계좌-정보-수정) |
-| **3. 고용주 - 사업장** ||||||||
-| 3.1 | 사업장 등록 | POST | `/api/employer/workplaces` | 새 사업장 등록 | 대기 | 대기 | - | [링크](#31-사업장-등록) |
-| 3.2 | 사업장 목록 | GET | `/api/employer/workplaces` | 내 사업장 목록 조회 | 대기 | 대기 | - | [링크](#32-사업장-목록) |
-| 3.3 | 사업장 상세 | GET | `/api/employer/workplaces/{id}` | 사업장 상세 정보 | 대기 | 대기 | - | [링크](#33-사업장-상세) |
-| 3.4 | 사업장 수정 | PUT | `/api/employer/workplaces/{id}` | 사업장 정보 수정 | 대기 | 대기 | - | [링크](#34-사업장-수정) |
-| 3.5 | 사업장 비활성화 | DELETE | `/api/employer/workplaces/{id}` | 사업장 비활성화 | 대기 | 대기 | - | [링크](#35-사업장-비활성화) |
-| **4. 고용주 - 근로자** ||||||||
-| 4.1 | 근로자 추가 | POST | `/api/employer/workplaces/{workplace_id}/workers` | 코드로 근로자 추가 | 대기 | 대기 | - | [링크](#41-근로자-추가) |
-| 4.2 | 근로자 목록 | GET | `/api/employer/workplaces/{workplace_id}/workers` | 사업장 근로자 목록 | 대기 | 대기 | - | [링크](#42-근로자-목록) |
-| 4.3 | 계약 상세 | GET | `/api/employer/contracts/{id}` | 계약 상세 정보 | 대기 | 대기 | - | [링크](#43-계약-상세) |
-| 4.4 | 계약 수정 | PUT | `/api/employer/contracts/{id}` | 계약 정보 수정 | 대기 | 대기 | - | [링크](#44-계약-수정) |
-| 4.5 | 계약 종료 | DELETE | `/api/employer/contracts/{id}` | 계약 종료 | 대기 | 대기 | - | [링크](#45-계약-종료) |
-| **5. 고용주 - 근무일정** ||||||||
-| 5.1 | 일정 등록 | POST | `/api/employer/work-records` | 근무 일정 등록 | 대기 | 대기 | - | [링크](#51-일정-등록) |
-| 5.2 | 일정 일괄등록 | POST | `/api/employer/work-records/batch` | 여러 일정 일괄 등록 | 대기 | 대기 | - | [링크](#52-일정-일괄등록) |
-| 5.3 | 근무기록 조회 | GET | `/api/employer/work-records` | 캘린더 근무 기록 조회 | 대기 | 대기 | - | [링크](#53-근무기록-조회) |
-| 5.4 | 일정 수정 | PUT | `/api/employer/work-records/{id}` | 근무 시간 수정 | 대기 | 대기 | - | [링크](#54-일정-수정) |
-| 5.5 | 근무 완료 | PUT | `/api/employer/work-records/{id}/complete` | 근무 완료 처리 | 대기 | 대기 | - | [링크](#55-근무-완료) |
-| 5.6 | 일정 삭제 | DELETE | `/api/employer/work-records/{id}` | 근무 일정 삭제 | 대기 | 대기 | - | [링크](#56-일정-삭제) |
-| **6. 고용주 - 정정요청** ||||||||
-| 6.1 | 요청 목록 | GET | `/api/employer/correction-requests` | 정정 요청 목록 | 대기 | 대기 | - | [링크](#61-요청-목록) |
-| 6.2 | 요청 상세 | GET | `/api/employer/correction-requests/{id}` | 정정 요청 상세 | 대기 | 대기 | - | [링크](#62-요청-상세) |
-| 6.3 | 요청 승인 | PUT | `/api/employer/correction-requests/{id}/approve` | 정정 요청 승인 | 대기 | 대기 | - | [링크](#63-요청-승인) |
-| 6.4 | 요청 반려 | PUT | `/api/employer/correction-requests/{id}/reject` | 정정 요청 반려 | 대기 | 대기 | - | [링크](#64-요청-반려) |
-| **7. 고용주 - 급여** ||||||||
-| 7.1 | 급여 목록 | GET | `/api/employer/salaries` | 월별 급여 목록 | 대기 | 대기 | - | [링크](#71-급여-목록) |
-| 7.2 | 급여 상세 | GET | `/api/employer/salaries/{id}` | 급여 상세 정보 | 대기 | 대기 | - | [링크](#72-급여-상세) |
-| 7.3 | 급여 계산 | POST | `/api/employer/salaries/calculate` | 급여 계산 | 대기 | 대기 | - | [링크](#73-급여-계산) |
-| 7.4 | 급여 송금 | POST | `/api/employer/payments` | 급여 송금 처리 | 대기 | 대기 | - | [링크](#74-급여-송금) |
-| **8. 근로자 - 근무일정** ||||||||
-| 8.1 | 일정 조회 | GET | `/api/worker/work-records` | 월별 근무 일정 조회 | 대기 | 대기 | - | [링크](#81-일정-조회) |
-| 8.2 | 기록 상세 | GET | `/api/worker/work-records/{id}` | 근무 기록 상세 | 대기 | 대기 | - | [링크](#82-기록-상세) |
-| 8.3 | 근무 완료 | PUT | `/api/worker/work-records/{id}/complete` | 근무 완료 처리 | 대기 | 대기 | - | [링크](#83-근무-완료) |
-| **9. 근로자 - 정정요청** ||||||||
-| 9.1 | 요청 생성 | POST | `/api/worker/correction-requests` | 정정 요청 생성 | 대기 | 대기 | - | [링크](#91-요청-생성) |
-| 9.2 | 내 요청 목록 | GET | `/api/worker/correction-requests` | 내 정정 요청 목록 | 대기 | 대기 | - | [링크](#92-내-요청-목록) |
-| 9.3 | 요청 상세 | GET | `/api/worker/correction-requests/{id}` | 내 정정 요청 상세 조회 | 대기 | 대기 | - | [링크](#93-요청-상세) |
-| 9.4 | 요청 취소 | DELETE | `/api/worker/correction-requests/{id}` | 정정 요청 취소 | 대기 | 대기 | - | [링크](#94-요청-취소) |
-| **10. 근로자 - 급여** ||||||||
-| 10.1 | 급여 목록 | GET | `/api/worker/salaries` | 연도별 급여 목록 | 대기 | 대기 | - | [링크](#101-급여-목록) |
-| 10.2 | 급여 상세 | GET | `/api/worker/salaries/{id}` | 급여 상세 정보 | 대기 | 대기 | - | [링크](#102-급여-상세) |
-| 10.3 | 송금 내역 | GET | `/api/worker/payments` | 송금 내역 조회 | 대기 | 대기 | - | [링크](#103-송금-내역) |
-| **11. 공통 - 알림** ||||||||
-| 11.1 | 알림 목록 | GET | `/api/notifications` | 알림 목록 조회 | 대기 | 대기 | - | [링크](#111-알림-목록) |
-| 11.2 | SSE 알림 구독 | GET | `/api/notifications/stream` | 실시간 알림 구독 (SSE) | 대기 | 대기 | - | [링크](#112-sse-알림-구독) |
-| 11.3 | 읽지 않은 알림 개수 | GET | `/api/notifications/unread-count` | 읽지 않은 알림 개수 조회 | 대기 | 대기 | - | [링크](#113-읽지-않은-알림-개수) |
-| 11.4 | 알림 읽음 | PUT | `/api/notifications/{id}/read` | 알림 읽음 처리 | 대기 | 대기 | - | [링크](#114-알림-읽음) |
-| 11.5 | 전체 읽음 | PUT | `/api/notifications/read-all` | 모든 알림 읽음 | 대기 | 대기 | - | [링크](#115-전체-읽음) |
-| 11.6 | 알림 삭제 | DELETE | `/api/notifications/{id}` | 알림 삭제 | 대기 | 대기 | - | [링크](#116-알림-삭제) |
-| **12. 공통 - 설정** ||||||||
-| 12.1 | 내 설정 조회 | GET | `/api/settings/me` | 로그인한 사용자의 알림 설정 조회 | 대기 | 완료 | 2025-12-10 | [링크](#121-내-설정-조회) |
-| 12.2 | 내 설정 수정 | PUT | `/api/settings/me` | 로그인한 사용자의 알림 설정 수정 | 대기 | 완료 | 2025-12-10 | [링크](#122-내-설정-수정) |
+| **1. 인증 API** | | | | | | | | |
+| 1.1 | 카카오 로그인 | POST | `/api/auth/kakao/login` | 카카오 로그인 시 신규 사용자 자동 등록 | 대기 | 대기 | - | [예시](#11-카카오-로그인) |
+| 1.2 | 로그아웃 | POST | `/api/auth/logout` | 로그아웃 시 토큰 무효화 | 대기 | 대기 | - | [예시](#12-로그아웃) |
+| 1.3 | 토큰 갱신 | POST | `/api/auth/refresh` | `refreshToken`으로 액세스 토큰 갱신 | 대기 | 대기 | - | [예시](#13-토큰-갱신) |
+| **2. 사용자 API** | | | | | | | | |
+| 2.1 | 내 정보 조회 | GET | `/api/users/me` | 로그인한 사용자의 프로필과 역할 조회 | 대기 | 대기 | - | [예시](#21-내-정보-조회) |
+| 2.2 | 내 정보 수정 | PUT | `/api/users/me` | 이름, 전화번호, 프로필 이미지 수정 | 대기 | 대기 | - | [예시](#22-내-정보-수정) |
+| 2.3 | 계좌 정보 수정 | PUT | `/api/users/me/account` | 급여를 받을 은행과 계좌번호 변경 | 대기 | 대기 | - | [예시](#23-계좌-정보-수정) |
+| **3. 고용주 - 사업장** | | | | | | | | |
+| 3.1 | 사업장 등록 | POST | `/api/employer/workplaces` | 사업자등록번호와 사업장 정보 등록 | 대기 | 대기 | - | [예시](#31-사업장-등록) |
+| 3.2 | 사업장 목록 | GET | `/api/employer/workplaces` | 내 사업장 목록과 사업장별 근로자 수 조회 | 대기 | 대기 | - | [예시](#32-사업장-목록) |
+| 3.3 | 사업장 상세 | GET | `/api/employer/workplaces/{id}` | 사업장 정보와 근로자 수 조회 | 대기 | 대기 | - | [예시](#33-사업장-상세) |
+| 3.4 | 사업장 수정 | PUT | `/api/employer/workplaces/{id}` | 지점명, 주소, 캘린더 색상 수정 | 대기 | 대기 | - | [예시](#34-사업장-수정) |
+| 3.5 | 사업장 비활성화 | DELETE | `/api/employer/workplaces/{id}` | 해당 사업장을 비활성 상태로 변경 | 대기 | 대기 | - | [예시](#35-사업장-비활성화) |
+| **4. 고용주 - 근로자** | | | | | | | | |
+| 4.1 | 근로자 추가 | POST | `/api/employer/workplaces/{workplace_id}/workers` | 근로자 코드로 사업장에 근로자를 추가하고 계약 조건 등록 | 대기 | 대기 | - | [예시](#41-근로자-추가) |
+| 4.2 | 근로자 목록 | GET | `/api/employer/workplaces/{workplace_id}/workers` | 사업장별 근로자와 계약 상태 조회 | 대기 | 대기 | - | [예시](#42-근로자-목록) |
+| 4.3 | 계약 상세 | GET | `/api/employer/contracts/{id}` | 시급, 요일별 근무 시간, 지급일 등 계약 조건 조회 | 대기 | 대기 | - | [예시](#43-계약-상세) |
+| 4.4 | 계약 수정 | PUT | `/api/employer/contracts/{id}` | 시급과 급여 지급일 등 계약 조건 변경 | 대기 | 대기 | - | [예시](#44-계약-수정) |
+| 4.5 | 계약 종료 | DELETE | `/api/employer/contracts/{id}` | 해당 근로 계약 종료 | 대기 | 대기 | - | [예시](#45-계약-종료) |
+| **5. 고용주 - 근무 일정** | | | | | | | | |
+| 5.1 | 일정 등록 | POST | `/api/employer/work-records` | 계약별 근무일과 근무 시간 등록 | 대기 | 대기 | - | [예시](#51-일정-등록) |
+| 5.2 | 일정 일괄 등록 | POST | `/api/employer/work-records/batch` | 여러 날짜에 같은 근무 일정 등록 | 대기 | 대기 | - | [예시](#52-일정-일괄-등록) |
+| 5.3 | 근무 기록 조회 | GET | `/api/employer/work-records` | 캘린더에 표시할 근무 기록 조회 | 대기 | 대기 | - | [예시](#53-근무-기록-조회) |
+| 5.4 | 일정 수정 | PUT | `/api/employer/work-records/{id}` | 근무 시간, 휴식 시간, 메모 수정 | 대기 | 대기 | - | [예시](#54-일정-수정) |
+| 5.5 | 근무 완료 | PUT | `/api/employer/work-records/{id}/complete` | 근무 상태를 `COMPLETED`로 변경 | 대기 | 대기 | - | [예시](#55-근무-완료) |
+| 5.6 | 일정 삭제 | DELETE | `/api/employer/work-records/{id}` | 해당 근무 일정 삭제 | 대기 | 대기 | - | [예시](#56-일정-삭제) |
+| **6. 고용주 - 정정 요청** | | | | | | | | |
+| 6.1 | 요청 목록 | GET | `/api/employer/correction-requests` | 근로자가 보낸 정정 요청과 처리 상태 조회 | 대기 | 대기 | - | [예시](#61-요청-목록) |
+| 6.2 | 요청 상세 | GET | `/api/employer/correction-requests/{id}` | 기존 근무 기록과 요청 내용 비교 | 대기 | 대기 | - | [예시](#62-요청-상세) |
+| 6.3 | 요청 승인 | PUT | `/api/employer/correction-requests/{id}/approve` | 정정 요청 승인 | 대기 | 대기 | - | [예시](#63-요청-승인) |
+| 6.4 | 요청 반려 | PUT | `/api/employer/correction-requests/{id}/reject` | 정정 요청 반려 | 대기 | 대기 | - | [예시](#64-요청-반려) |
+| **7. 고용주 - 급여** | | | | | | | | |
+| 7.1 | 급여 목록 | GET | `/api/employer/salaries` | 근로자별 월 급여 내역 조회 | 대기 | 대기 | - | [예시](#71-급여-목록) |
+| 7.2 | 급여 상세 | GET | `/api/employer/salaries/{id}` | 근무 시간, 급여, 공제액, 지급 상태 조회 | 대기 | 대기 | - | [예시](#72-급여-상세) |
+| 7.3 | 급여 계산 | POST | `/api/employer/salaries/calculate` | 계약과 정산 연월을 기준으로 급여 계산 | 대기 | 대기 | - | [예시](#73-급여-계산) |
+| 7.4 | 급여 송금 | POST | `/api/employer/payments` | 급여 ID와 송금 방식으로 송금 요청 | 대기 | 대기 | - | [예시](#74-급여-송금) |
+| **8. 근로자 - 근무 일정** | | | | | | | | |
+| 8.1 | 일정 조회 | GET | `/api/worker/work-records` | 내 월별 근무 일정 조회 | 대기 | 대기 | - | [예시](#81-일정-조회) |
+| 8.2 | 기록 상세 | GET | `/api/worker/work-records/{id}` | 사업장, 근무 시간, 수정 여부 등 조회 | 대기 | 대기 | - | [예시](#82-기록-상세) |
+| 8.3 | 근무 완료 | PUT | `/api/worker/work-records/{id}/complete` | 내 근무 상태를 `COMPLETED`로 변경 | 대기 | 대기 | - | [예시](#83-근무-완료) |
+| **9. 근로자 - 정정 요청** | | | | | | | | |
+| 9.1 | 요청 생성 | POST | `/api/worker/correction-requests` | 근무 기록의 날짜와 시간 정정 요청 | 대기 | 대기 | - | [예시](#91-요청-생성) |
+| 9.2 | 내 요청 목록 | GET | `/api/worker/correction-requests` | 내가 보낸 정정 요청과 처리 상태 조회 | 대기 | 대기 | - | [예시](#92-내-요청-목록) |
+| 9.3 | 요청 상세 | GET | `/api/worker/correction-requests/{id}` | 내 요청의 변경 전 기록과 정정 내용 조회 | 대기 | 대기 | - | [예시](#93-요청-상세) |
+| 9.4 | 요청 취소 | DELETE | `/api/worker/correction-requests/{id}` | 내가 보낸 정정 요청 취소 | 대기 | 대기 | - | [예시](#94-요청-취소) |
+| **10. 근로자 - 급여** | | | | | | | | |
+| 10.1 | 급여 목록 | GET | `/api/worker/salaries` | 선택한 연도의 월별 급여 조회 | 대기 | 대기 | - | [예시](#101-급여-목록) |
+| 10.2 | 급여 상세 | GET | `/api/worker/salaries/{id}` | 기본급, 수당, 공제액, 실수령액과 지급 상태 조회 | 대기 | 대기 | - | [예시](#102-급여-상세) |
+| 10.3 | 송금 내역 | GET | `/api/worker/payments` | 송금액, 송금 방식, 처리 상태 조회 | 대기 | 대기 | - | [예시](#103-송금-내역) |
+| **11. 공통 - 알림** | | | | | | | | |
+| 11.1 | 알림 목록 | GET | `/api/notifications` | 알림 목록과 읽지 않은 알림 수 조회 | 대기 | 대기 | - | [예시](#111-알림-목록) |
+| 11.2 | SSE 알림 구독 | GET | `/api/notifications/stream` | SSE로 새 알림과 읽지 않은 알림 수 구독 | 대기 | 대기 | - | [예시](#112-sse-알림-구독) |
+| 11.3 | 읽지 않은 알림 개수 | GET | `/api/notifications/unread-count` | 읽지 않은 알림 수 조회 | 대기 | 대기 | - | [예시](#113-읽지-않은-알림-개수) |
+| 11.4 | 알림 읽음 | PUT | `/api/notifications/{id}/read` | 선택한 알림을 읽음으로 표시 | 대기 | 대기 | - | [예시](#114-알림-읽음) |
+| 11.5 | 전체 읽음 | PUT | `/api/notifications/read-all` | 모든 알림을 읽음으로 표시 | 대기 | 대기 | - | [예시](#115-전체-읽음) |
+| 11.6 | 알림 삭제 | DELETE | `/api/notifications/{id}` | 선택한 알림 삭제 | 대기 | 대기 | - | [예시](#116-알림-삭제) |
+| **12. 공통 - 설정** | | | | | | | | |
+| 12.1 | 내 설정 조회 | GET | `/api/settings/me` | 내 알림 채널과 유형별 수신 설정 조회 | 대기 | 완료 | 2025-12-10 | [예시](#121-내-설정-조회) |
+| 12.2 | 내 설정 수정 | PUT | `/api/settings/me` | 내 알림 채널과 유형별 수신 설정 변경 | 대기 | 완료 | 2025-12-10 | [예시](#122-내-설정-수정) |
 
 ---
 
-## JSON Examples
+## 요청과 응답 예시 (JSON, SSE)
 
 ### 1.1 카카오 로그인
 
-**Request:**
+**요청**
+
 ```json
 {
   "kakaoAccessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
 
-**Response (고용주):**
+**고용주 응답**
+
 ```json
 {
   "success": true,
@@ -94,7 +98,8 @@
 }
 ```
 
-**Response (근로자):**
+**근로자 응답**
+
 ```json
 {
   "success": true,
@@ -114,14 +119,16 @@
 
 ### 1.2 로그아웃
 
-**Request:**
+**요청**
+
 ```json
 {
   "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -133,14 +140,16 @@
 
 ### 1.3 토큰 갱신
 
-**Request:**
+**요청**
+
 ```json
 {
   "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -155,7 +164,8 @@
 
 ### 2.1 내 정보 조회
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -176,7 +186,8 @@
 
 ### 2.2 내 정보 수정
 
-**Request:**
+**요청**
+
 ```json
 {
   "name": "김철수",
@@ -185,7 +196,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -206,7 +218,8 @@
 
 ### 2.3 계좌 정보 수정
 
-**Request:**
+**요청**
+
 ```json
 {
   "bankName": "국민은행",
@@ -214,7 +227,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -226,7 +240,8 @@
 
 ### 3.1 사업장 등록
 
-**Request:**
+**요청**
+
 ```json
 {
   "businessNumber": "123-45-67890",
@@ -238,7 +253,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -261,7 +277,8 @@
 
 ### 3.2 사업장 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -313,7 +330,8 @@
 
 ### 3.3 사업장 상세
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -337,7 +355,8 @@
 
 ### 3.4 사업장 수정
 
-**Request:**
+**요청**
+
 ```json
 {
   "name": "홍대점",
@@ -346,7 +365,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -369,7 +389,8 @@
 
 ### 3.5 사업장 비활성화
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -381,7 +402,8 @@
 
 ### 4.1 근로자 추가
 
-**Request:**
+**요청**
+
 ```json
 {
   "workerCode": "WORKER001",
@@ -425,7 +447,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -484,7 +507,8 @@
 
 ### 4.2 근로자 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -549,7 +573,8 @@
 
 ### 4.3 계약 상세
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -608,7 +633,8 @@
 
 ### 4.4 계약 수정
 
-**Request:**
+**요청**
+
 ```json
 {
   "hourlyWage": 11000,
@@ -616,7 +642,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -675,7 +702,8 @@
 
 ### 4.5 계약 종료
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -687,7 +715,8 @@
 
 ### 5.1 일정 등록
 
-**Request:**
+**요청**
+
 ```json
 {
   "contractId": 201,
@@ -699,7 +728,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -722,9 +752,10 @@
 
 ---
 
-### 5.2 일정 일괄등록
+### 5.2 일정 일괄 등록
 
-**Request:**
+**요청**
+
 ```json
 {
   "contractId": 201,
@@ -743,7 +774,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -755,9 +787,10 @@
 
 ---
 
-### 5.3 근무기록 조회
+### 5.3 근무 기록 조회
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -834,7 +867,8 @@
 
 ### 5.4 일정 수정
 
-**Request:**
+**요청**
+
 ```json
 {
   "startTime": "09:30",
@@ -844,7 +878,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -869,7 +904,8 @@
 
 ### 5.5 근무 완료
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -893,7 +929,8 @@
 
 ### 5.6 일정 삭제
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -905,7 +942,8 @@
 
 ### 6.1 요청 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -986,7 +1024,8 @@
 
 ### 6.2 요청 상세
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1016,7 +1055,8 @@
 
 ### 6.3 요청 승인
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1044,7 +1084,8 @@
 
 ### 6.4 요청 반려
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1072,7 +1113,8 @@
 
 ### 7.1 급여 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1157,7 +1199,8 @@
 
 ### 7.2 급여 상세
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1190,7 +1233,8 @@
 
 ### 7.3 급여 계산
 
-**Request:**
+**요청**
+
 ```json
 {
   "contractId": 201,
@@ -1199,7 +1243,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1223,7 +1268,8 @@
 
 ### 7.4 급여 송금
 
-**Request:**
+**요청**
+
 ```json
 {
   "salaryId": 501,
@@ -1231,7 +1277,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1255,7 +1302,8 @@
 
 ### 8.1 일정 조회
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1324,7 +1372,8 @@
 
 ### 8.2 기록 상세
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1353,7 +1402,8 @@
 
 ### 8.3 근무 완료
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1377,7 +1427,8 @@
 
 ### 9.1 요청 생성
 
-**Request:**
+**요청**
+
 ```json
 {
   "workRecordId": 304,
@@ -1387,7 +1438,8 @@
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1414,7 +1466,8 @@
 
 ### 9.2 내 요청 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1487,7 +1540,8 @@
 
 ### 9.3 요청 상세
 
-**Response (PENDING):**
+**응답 예시 · 검토 대기 (`PENDING`)**
+
 ```json
 {
   "success": true,
@@ -1511,7 +1565,8 @@
 }
 ```
 
-**Response (APPROVED/REJECTED):**
+**응답 예시 · 승인 또는 반려 (`APPROVED`, `REJECTED`)**
+
 ```json
 {
   "success": true,
@@ -1539,7 +1594,8 @@
 
 ### 9.4 요청 취소
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1551,7 +1607,8 @@
 
 ### 10.1 급여 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1609,7 +1666,8 @@
 
 ### 10.2 급여 상세
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1642,7 +1700,8 @@
 
 ### 10.3 송금 내역
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1697,7 +1756,8 @@
 
 ### 11.1 알림 목록
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1757,13 +1817,15 @@
 
 ### 11.2 SSE 알림 구독
 
-**Connection Established:**
+**SSE 연결**
+
 ```
 GET /api/notifications/stream HTTP/1.1
 Content-Type: text/event-stream
 ```
 
-**Event Type 1: notification**
+**예시 1. 정정 요청 알림 (`notification`)**
+
 ```
 event: notification
 data: {
@@ -1778,13 +1840,15 @@ data: {
 }
 ```
 
-**Event Type 2: unread_count**
+**예시 2. 읽지 않은 알림 수 (`unread_count`)**
+
 ```
 event: unread_count
 data: {"unread_count": 3}
 ```
 
-**Event Type 3: notification (다른 타입)**
+**예시 3. 급여 송금 완료 알림 (`notification`)**
+
 ```
 event: notification
 data: {
@@ -1803,7 +1867,8 @@ data: {
 
 ### 11.3 읽지 않은 알림 개수
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1815,7 +1880,8 @@ data: {
 
 ### 11.4 알림 읽음
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1827,7 +1893,8 @@ data: {
 
 ### 11.5 전체 읽음
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1839,7 +1906,8 @@ data: {
 
 ### 11.6 알림 삭제
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1851,7 +1919,8 @@ data: {
 
 ### 12.1 내 설정 조회
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1875,7 +1944,8 @@ data: {
 
 ### 12.2 내 설정 수정
 
-**Request:**
+**요청**
+
 ```json
 {
   "notificationEnabled": true,
@@ -1888,7 +1958,8 @@ data: {
 }
 ```
 
-**Response:**
+**응답**
+
 ```json
 {
   "success": true,
@@ -1910,30 +1981,49 @@ data: {
 
 ---
 
-## 에러 응답
+## 오류 응답
 
-**형식:** `{"success": false, "error": {"code": "ERROR_CODE", "message": "..."}}`
+오류가 발생하면 `success`는 `false`이고, `error`에 오류 코드와 메시지가 담깁니다.
 
-**주요 에러 코드:** `UNAUTHORIZED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `VALIDATION_ERROR` (400), `DUPLICATE_ENTRY` (409)
+`{"success": false, "error": {"code": "ERROR_CODE", "message": "..."}}`
+
+| HTTP 상태 코드 | 오류 코드 |
+| --- | --- |
+| 400 | `VALIDATION_ERROR` |
+| 401 | `UNAUTHORIZED` |
+| 403 | `FORBIDDEN` |
+| 404 | `NOT_FOUND` |
+| 409 | `DUPLICATE_ENTRY` |
 
 ---
 
 ## 인증
-**Header:** `Authorization: Bearer {access_token}`
+
+인증이 필요한 요청은 `Authorization` 헤더에 액세스 토큰을 담아 보냅니다.
+
+`Authorization: Bearer {access_token}`
 
 ---
 
 ## 변경 이력
-- v1.0 (2025-11-01): 초안 작성
-- v1.1 (2025-11-01): 하나의 통합 표로 정리, is_modified 필드 반영
-- v1.2 (2025-11-06): 근로자용 정정 요청 상세 조회 API 추가 (9.3)
-- v1.3 (2025-12-09): 회원가입 API 제거 (카카오 로그인에서 자동 처리), 카카오 로그인 설명 보강
-- v1.4 (2025-12-10): 사용자 설정 API 구현 완료 (12.1-12.2), 알림 설정 관리 기능 추가
-- v1.5 (2025-12-11): 정정 요청 API 간소화 - reviewComment와 reason 필드 제거, 승인/반려 시 요청 본문 불필요, UserSettings 회원가입 시 자동 생성
-- v1.6 (2025-12-29): 엔티티 구조 업데이트 반영
-  - WorkRecord에 breakMinutes, totalWorkMinutes, 급여 필드(baseSalary, nightSalary, holidaySalary, totalSalary) 추가
-  - WorkRecordStatus에 DELETED 상태 추가
-  - CorrectionRequest에 type 필드 추가 (CREATE, UPDATE, DELETE)
-  - Notification에 actionType, actionData 필드 추가
-  - Workplace에 isLessThanFiveEmployees 필드 추가
-  - WorkerContract에 payrollDeductionType 필드 추가
+
+| 버전 | 날짜 | 변경 내용 |
+| --- | --- | --- |
+| v1.0 | 2025-11-01 | 초안 작성 |
+| v1.1 | 2025-11-01 | API 목록을 한 표로 통합하고 `is_modified` 필드 반영 |
+| v1.2 | 2025-11-06 | 근로자용 정정 요청 상세 조회 API 추가 (9.3) |
+| v1.3 | 2025-12-09 | 카카오 로그인으로 신규 가입을 처리해 별도 회원가입 API 삭제. 카카오 로그인 설명 보완 |
+| v1.4 | 2025-12-10 | 사용자 설정 API 구현 완료 (12.1-12.2). 알림 설정 관리 기능 추가 |
+| v1.5 | 2025-12-11 | 정정 요청에서 `reviewComment`와 `reason` 삭제. 승인과 반려는 요청 본문 없이 처리. 회원가입 시 `UserSettings` 자동 생성 |
+| v1.6 | 2025-12-29 | 아래 엔티티 변경 사항 반영 |
+
+### v1.6 엔티티 변경 사항
+
+| 대상 | 추가한 필드 또는 상태 |
+| --- | --- |
+| `WorkRecord` | `breakMinutes`, `totalWorkMinutes`, 급여 필드 `baseSalary`, `nightSalary`, `holidaySalary`, `totalSalary` |
+| `WorkRecordStatus` | `DELETED` |
+| `CorrectionRequest` | `type` (`CREATE`, `UPDATE`, `DELETE`) |
+| `Notification` | `actionType`, `actionData` |
+| `Workplace` | `isLessThanFiveEmployees` |
+| `WorkerContract` | `payrollDeductionType` |
