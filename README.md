@@ -1,6 +1,6 @@
 # WageManager
 
-인하대 GDGoC에서 만든 근태·급여 관리 서비스입니다. 근로자는 출퇴근 기록을 확인하고 잘못된 시간을 정정해 달라고 요청할 수 있습니다. 고용주가 승인하면 바뀐 근무시간이 급여 계산에 반영됩니다.
+인하대 GDGoC에서 근태와 급여를 관리하는 서비스를 만들었습니다. 근로자는 출퇴근 기록을 확인하고 잘못된 시간을 정정해 달라고 요청할 수 있습니다. 고용주가 승인하면 바뀐 근무시간이 급여 계산에 반영됩니다.
 
 이 저장소는 [팀 백엔드 저장소(PayCheck)](https://github.com/Team-PayCheck/PayCheck-backend)를 포크한 개인 작업본입니다.
 
@@ -20,7 +20,7 @@
 
 ## 팀 문서
 
-[사용자별 이용 흐름](docs/USER_FLOW.md) · [API 명세](docs/API_SPECIFICATION.md) · [ERD](docs/ERD.md) · [급여 계산 규칙](docs/SALARY_CALCULATION_POLICY.md)
+[사용자별 이용 흐름](docs/USER_FLOW.md) | [API 명세](docs/API_SPECIFICATION.md) | [ERD](docs/ERD.md) | [급여 계산 규칙](docs/SALARY_CALCULATION_POLICY.md)
 
 ## 테스트
 

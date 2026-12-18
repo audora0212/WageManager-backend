@@ -231,7 +231,7 @@ erDiagram
 
 사업장과 근로자가 맺은 계약별로 시급, 근무 요일, 급여 지급일, 공제 유형을 저장합니다.
 
-`work_schedules`는 요일별 근무 시작·종료 시간을 담는 JSON 배열입니다. `dayOfWeek`는 월요일(1)부터 일요일(7)까지의 값이며, 요일마다 근무 시간을 다르게 지정할 수 있습니다.
+`work_schedules`는 요일별로 근무 시작 시각과 종료 시각을 담는 JSON 배열입니다. `dayOfWeek`는 월요일(1)부터 일요일(7)까지의 값이며, 요일마다 근무 시간을 다르게 지정할 수 있습니다.
 
 `[{"dayOfWeek": 1, "startTime": "09:00", "endTime": "18:00"}, ...]`
 
@@ -254,7 +254,7 @@ erDiagram
 | `COMPLETED` | 근무 완료 |
 | `DELETED` | 삭제된 기록 (소프트 삭제) |
 
-근무 시작부터 종료까지의 시간에서 휴식 시간을 빼고 총 근무 시간을 자동으로 계산합니다. 일반·야간·휴일 근무 시간도 구분해 계산합니다.
+총 근무 시간은 근무 시작부터 종료까지의 시간에서 휴식 시간을 빼서 구합니다. 일반 근무, 야간 근무, 휴일 근무에 해당하는 시간도 각각 계산합니다.
 
 | 필드 | 저장하는 값 |
 | --- | --- |
@@ -345,7 +345,7 @@ erDiagram
 
 | 기능 | 데이터 처리 |
 | --- | --- |
-| 주간·월간 캘린더 | `WorkRecord`의 상태(`SCHEDULED`, `COMPLETED`)와 수정 여부(`is_modified`) 표시 |
+| 주간 및 월간 캘린더 | `WorkRecord`의 상태(`SCHEDULED`, `COMPLETED`)와 수정 여부(`is_modified`) 표시 |
 | 근무지별 색상 | `Workplace.color_code`로 사업장 구분 |
 | 근무 일정 등록 | `WorkRecord`를 `SCHEDULED` 상태로 생성 |
 | 근무 일정 수정 | 시간을 바꾸면 `is_modified`를 `true`로 설정 |
@@ -358,7 +358,7 @@ erDiagram
 | --- | --- |
 | 근무 일정 확인 | `WorkRecord`를 `status`별로 필터링해 조회 |
 | 근무 완료 | 근무 상태를 `COMPLETED`로 변경 |
-| 수정 요청 | 날짜, 시작·종료 시간, 사유를 담아 `CorrectionRequest` 생성. 승인 시 `is_modified`를 `true`로 변경 |
+| 수정 요청 | 근무 날짜, 시작 시각, 종료 시각, 정정 사유를 담아 `CorrectionRequest` 생성. 승인 시 `is_modified`를 `true`로 변경 |
 | 월별 급여 통계 | `Salary`의 월별 급여를 차트로 표시 |
 | 알림 설정 | `UserSettings`에서 사용자별 수신 설정 관리 |
 
